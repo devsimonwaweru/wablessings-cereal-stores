@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wablessings Cereal Stores | Fresh, Affordable Cereals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --bg-alt: #f5f2eb;
+      --fg: #1c1917;
+      --fg-muted: #57534e;
+      --primary: #1a4d2e;
+      --primary-light: #2d6a4f;
+      --primary-dark: #0f331c;
+      --accent: #d4a843;
+      --accent-hover: #c49a36;
+      --brown: #8b5e3c;
+      --brown-light: #a67c52;
+      --card: #ffffff;
+      --border: #e7e5e4;
+      --success: #22c55e;
+      --shadow-sm: 0 1px 2px rgba(28,25,23,0.05);
+      --shadow-md: 0 4px 12px rgba(28,25,23,0.08);
+      --shadow-lg: 0 12px 32px rgba(28,25,23,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* Grain texture overlay */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      color: var(--primary);
+    }
+
+    .search-input {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.625rem 1rem 0.625rem 2.75rem;
+      width: 100%;
+      max-width: 400px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,77,46,0.1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--fg);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1fb855;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+    }
+
+    .blob-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      top: -100px;
+      right: -100px;
+    }
+
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--brown);
+      bottom: -50px;
+      left: -50px;
+    }
+
+    /* Category Cards */
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .category-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .category-card.active {
+      border-color: var(--primary);
+      background: rgba(26,77,46,0.05);
+    }
+
+    .category-card.active::before {
+      transform: scaleX(1);
+    }
+
+    /* Product Cards */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image {
+      height: 180px;
+      background: linear-gradient(135deg, var(--bg-alt) 0%, var(--border) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: var(--fg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .product-badge.bestseller {
+      background: var(--primary);
+      color: white;
+    }
+
+    .product-badge.bulk {
+      background: var(--brown);
+      color: white;
+    }
+
+    /* Filter sidebar */
+    .filter-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-title {
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .filter-option:hover {
+      color: var(--primary);
+    }
+
+    .filter-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filter-checkbox.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-checkbox.checked svg {
+      display: block;
+    }
+
+    .filter-checkbox svg {
+      width: 12px;
+      height: 12px;
+      color: white;
+      display: none;
+    }
+
+    /* Price range slider */
+    .price-slider {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      position: relative;
+      margin: 1rem 0;
+    }
+
+    .price-slider-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 2px;
+      width: 50%;
+    }
+
+    .price-slider input[type="range"] {
+      position: absolute;
+      width: 100%;
+      top: -8px;
+      -webkit-appearance: none;
+      background: transparent;
+    }
+
+    .price-slider input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Quantity selector */
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Cart drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--card);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-overlay.open .cart-drawer {
+      transform: translateX(0);
+    }
+
+    /* Branch selector */
+    .branch-select {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .branch-select:hover {
+      border-color: var(--primary);
+    }
+
+    /* Testimonial cards */
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    /* Branch cards */
+    .branch-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .branch-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+    .stagger-7 { transition-delay: 0.7s; }
+    .stagger-8 { transition-delay: 0.8s; }
+
+    /* Mobile filter drawer */
+    .mobile-filter-btn {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-filter-btn {
+        display: flex;
+      }
+      .sidebar-desktop {
+        display: none;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-alt);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--fg-muted);
+    }
+
+    /* Promo banner */
+    .promo-banner {
+      background: linear-gradient(90deg, var(--accent), #e6b84d);
+      overflow: hidden;
+    }
+
+    .promo-text {
+      animation: scrollText 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-alt) 25%, var(--border) 50%, var(--bg-alt) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Product image patterns */
+    .pattern-beans {
+      background: linear-gradient(135deg, #d4a574 0%, #c49462 50%, #b08552 100%);
+    }
+
+    .pattern-rice {
+      background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 50%, #dbdbd0 100%);
+    }
+
+    .pattern-maize {
+      background: linear-gradient(135deg, #f4d35e 0%, #e6c44a 50%, #d4b33a 100%);
+    }
+
+    .pattern-ndengu {
+      background: linear-gradient(135deg, #4a7c59 0%, #3d6b4a 50%, #2f5a3c 100%);
+    }
+
+    .pattern-nuts {
+      background: linear-gradient(135deg, #c9a66b 0%, #b8956a 50%, #a78459 100%);
+    }
+
+    .pattern-flour {
+      background: linear-gradient(135deg, #f0e6d3 0%, #e6dcc6 50%, #dcd2b9 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner py-2">
+    <div class="promo-text text-sm font-semibold text-stone-900">
+      <span class="mx-8">Free delivery on orders above KES 5,000</span>
+      <span class="mx-8">Wholesale discounts available for bulk buyers</span>
+      <span class="mx-8">Buy 10kg beans get 1kg free</span>
+      <span class="mx-8">Free delivery on orders above KES 5,000</span>
+      <span class="mx-8">Wholesale discounts available for bulk buyers</span>
+      <span class="mx-8">Buy 10kg beans get 1kg free</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+        </div>
+        <span class="logo-text text-xl hidden sm:block">Wablessings Cereal Stores</span>
+      </a>
+
+      <!-- Search -->
+      <div class="flex-1 max-w-xl relative hidden md:block">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" id="searchInput" class="search-input w-full" placeholder="Search beans, rice, maize, ndengu..." aria-label="Search products">
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 lg:gap-4">
+        <!-- Branch Selector -->
+        <div class="relative hidden lg:block">
+          <select id="branchSelect" class="branch-select pr-8 appearance-none" aria-label="Select branch">
+            <option value="all">All Branches</option>
+            <option value="thika">Thika</option>
+            <option value="kangari">Kangari</option>
+            <option value="makongeni">Makongeni</option>
+            <option value="karatina">Karatina</option>
+          </select>
+          <svg class="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+
+        <!-- Call Button -->
+        <a href="tel:+254712345678" class="hidden lg:flex items-center gap-2 text-sm font-medium text-stone-600 hover:text-primary transition-colors" aria-label="Call us">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/254712345678" target="_blank" class="btn-whatsapp text-sm" aria-label="WhatsApp us">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+
+        <!-- Cart -->
+        <button id="cartBtn" class="relative p-2 rounded-lg hover:bg-stone-100 transition-colors" aria-label="Open cart">
+          <svg class="w-6 h-6 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero py-16 lg:py-24 relative">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-white">
+          <h1 class="text-4xl lg:text-6xl mb-6 animate-on-scroll visible" style="animation: fadeInUp 0.8s ease forwards;">
+            Fresh, Affordable Cereals for Every Home & Business
+          </h1>
+          <p class="text-lg lg:text-xl text-white/80 mb-8 animate-on-scroll visible stagger-1" style="animation: fadeInUp 0.8s ease 0.2s forwards; opacity: 0;">
+            Quality grains sourced directly from farmers. Wholesale and retail options available across all our branches.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-8 animate-on-scroll visible stagger-2" style="animation: fadeInUp 0.8s ease 0.4s forwards; opacity: 0;">
+            <a href="#products" class="btn-accent">Browse Products</a>
+            <a href="https://wa.me/254712345678?text=Hello,%20I%20want%20to%20place%20an%20order" target="_blank" class="btn-whatsapp">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Order via WhatsApp
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-6 text-white/90 text-sm animate-on-scroll visible stagger-3" style="animation: fadeInUp 0.8s ease 0.6s forwards; opacity: 0;">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Wholesale Available
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Multiple Branches
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Affordable Prices
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block">
+          <div class="relative">
+            <div class="w-full h-80 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+              <div class="text-center">
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                  <div class="w-20 h-20 rounded-full bg-amber-600/30 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amber-200" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8"/>
+                    </svg>
+                  </div>
+                  <div class="w-20 h-20 rounded-full bg-green-600/30 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-green-200" fill="currentColor" viewBox="0 0 24 24">
+                      <ellipse cx="12" cy="12" rx="6" ry="8"/>
+                    </svg>
+                  </div>
+                  <div class="w-20 h-20 rounded-full bg-yellow-600/30 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-yellow-200" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8"/>
+                    </svg>
+                  </div>
+                </div>
+                <p class="text-white/60 text-sm">Quality Cereals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Categories -->
+  <section class="py-12 lg:py-16 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl lg:text-4xl mb-3 animate-on-scroll">Shop by Category</h2>
+        <p class="text-stone-600 animate-on-scroll stagger-1">Find exactly what you need from our wide selection</p>
+      </div>
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <!-- Categories will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <h2 class="text-3xl lg:text-4xl mb-2 animate-on-scroll">Featured Products</h2>
+          <p class="text-stone-600 animate-on-scroll stagger-1">Our bestsellers and most popular items</p>
+        </div>
+        <a href="#products" class="btn-secondary hidden sm:inline-flex items-center gap-2 animate-on-scroll stagger-2">
+          View All
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div id="featuredProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Featured products will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Product Catalog -->
+  <section id="products" class="py-12 lg:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl lg:text-4xl mb-3 animate-on-scroll">Full Product Catalog</h2>
+        <p class="text-stone-600 animate-on-scroll stagger-1">Browse our complete selection of quality cereals</p>
+      </div>
+
+      <div class="flex gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar-desktop w-64 shrink-0">
+          <div class="sticky top-24 space-y-4">
+            <!-- Categories Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">Categories</h3>
+              <div id="categoryFilters" class="space-y-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-section">
+              <h3 class="filter-title">Price Range (KES/kg)</h3>
+              <div class="price-slider">
+                <div class="price-slider-fill" id="priceFill"></div>
+                <input type="range" id="priceRange" min="50" max="500" value="500" aria-label="Price range">
+              </div>
+              <div class="flex justify-between text-sm text-stone-500">
+                <span>KES 50</span>
+                <span id="priceValue">KES 500</span>
+              </div>
+            </div>
+
+            <!-- Type Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">Type</h3>
+              <div id="typeFilters" class="space-y-1">
+                <label class="filter-option">
+                  <span class="filter-checkbox" data-filter="type" data-value="retail">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  Retail
+                </label>
+                <label class="filter-option">
+                  <span class="filter-checkbox" data-filter="type" data-value="wholesale">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  Wholesale
+                </label>
+              </div>
+            </div>
+
+            <!-- Branch Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">Branch Availability</h3>
+              <div id="branchFilters" class="space-y-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Clear Filters -->
+            <button id="clearFilters" class="w-full py-2 text-sm text-stone-600 hover:text-primary border border-stone-300 rounded-lg transition-colors">
+              Clear All Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="flex-1">
+          <!-- Sort and Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-stone-200">
+            <div class="flex items-center gap-4">
+              <button id="mobileFilterBtn" class="mobile-filter-btn items-center gap-2 px-4 py-2 border border-stone-300 rounded-lg text-sm font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                </svg>
+                Filters
+              </button>
+              <span id="productCount" class="text-sm text-stone-600">Showing 0 products</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="sortSelect" class="text-sm text-stone-600">Sort by:</label>
+              <select id="sortSelect" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="popular">Popular</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name A-Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Products will be rendered by JS -->
+          </div>
+
+          <!-- No Results -->
+          <div id="noResults" class="hidden text-center py-16">
+            <svg class="w-16 h-16 text-stone-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h3 class="text-xl font-semibold text-stone-700 mb-2">No products found</h3>
+            <p class="text-stone-500">Try adjusting your filters or search terms</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Order Section -->
+  <section class="py-12 lg:py-16 bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl lg:text-4xl mb-4 animate-on-scroll">Wholesale Orders Made Easy</h2>
+          <p class="text-white/80 text-lg mb-6 animate-on-scroll stagger-1">
+            Need large quantities? We supply hotels, schools, restaurants, and retailers across Kenya. 
+            Get competitive wholesale prices with reliable delivery.
+          </p>
+          <ul class="space-y-3 mb-8 animate-on-scroll stagger-2">
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              50kg and 90kg bags available
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Free delivery for orders above KES 50,000
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              Flexible payment terms for registered businesses
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/20 animate-on-scroll stagger-3">
+          <h3 class="text-xl font-semibold mb-6">Request a Quote</h3>
+          <form id="bulkOrderForm" class="space-y-4">
+            <div>
+              <label class="block text-sm text-white/80 mb-2">Select Product</label>
+              <select id="bulkProduct" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-white/40">
+                <option value="">Choose a product...</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-white/80 mb-2">Quantity (kg or bags)</label>
+              <input type="text" id="bulkQuantity" placeholder="e.g., 500kg or 10 bags" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-white/40">
+            </div>
+            <div>
+              <label class="block text-sm text-white/80 mb-2">Preferred Branch</label>
+              <select id="bulkBranch" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-white/40">
+                <option value="">Select branch...</option>
+                <option value="Thika">Thika</option>
+                <option value="Kangari">Kangari</option>
+                <option value="Makongeni">Makongeni</option>
+                <option value="Karatina">Karatina</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-accent w-full">Request Quote via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl mb-3 animate-on-scroll">Why Choose Wablessings</h2>
+        <p class="text-stone-600 animate-on-scroll stagger-1">Your trusted partner for quality cereals</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6 rounded-xl bg-white border border-stone-200 hover:border-primary hover:shadow-lg transition-all animate-on-scroll stagger-1">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Quality Assured</h3>
+          <p class="text-stone-600 text-sm">All grains carefully sorted and cleaned for premium quality</p>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-white border border-stone-200 hover:border-primary hover:shadow-lg transition-all animate-on-scroll stagger-2">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Fair Prices</h3>
+          <p class="text-stone-600 text-sm">Competitive pricing with discounts for bulk purchases</p>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-white border border-stone-200 hover:border-primary hover:shadow-lg transition-all animate-on-scroll stagger-3">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">4 Locations</h3>
+          <p class="text-stone-600 text-sm">Convenient branches in Thika, Kangari, Makongeni, Karatina</p>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-white border border-stone-200 hover:border-primary hover:shadow-lg transition-all animate-on-scroll stagger-4">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Fast Service</h3>
+          <p class="text-stone-600 text-sm">Quick order processing and same-day delivery available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branch Locator -->
+  <section class="py-12 lg:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl mb-3 animate-on-scroll">Our Branches</h2>
+        <p class="text-stone-600 animate-on-scroll stagger-1">Visit us at any of our locations</p>
+      </div>
+      <div id="branchGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Branches will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl mb-3 animate-on-scroll">What Our Customers Say</h2>
+        <p class="text-stone-600 animate-on-scroll stagger-1">Trusted by hundreds of satisfied customers</p>
+      </div>
+      <div id="testimonials" class="grid md:grid-cols-3 gap-6">
+        <!-- Testimonials will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </div>
+            <span class="logo-text text-xl">Wablessings</span>
+          </div>
+          <p class="text-stone-400 text-sm">Your trusted partner for quality cereals. Fresh, affordable, and always available.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-stone-400 text-sm">
+            <li><a href="#products" class="hover:text-white transition-colors">Products</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Wholesale</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Branches</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Categories</h4>
+          <ul class="space-y-2 text-stone-400 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">Beans</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Rice</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Maize</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Groundnuts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-2 text-stone-400 text-sm">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              +254 712 345 678
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              </svg>
+              WhatsApp: +254 712 345 678
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-stone-800 text-center text-stone-500 text-sm">
+        <p>2024 Wablessings Cereal Stores. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="cart-overlay" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer">
+      <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Your Cart</h3>
+        <button id="closeCart" class="p-2 hover:bg-stone-100 rounded-lg transition-colors" aria-label="Close cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4">
+        <!-- Cart items will be rendered by JS -->
+      </div>
+      <div class="p-4 border-t border-stone-200 bg-stone-50">
+        <div class="flex justify-between mb-4">
+          <span class="font-medium">Total:</span>
+          <span id="cartTotal" class="font-bold text-lg">KES 0</span>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm text-stone-600 mb-2">Pickup Branch:</label>
+          <select id="cartBranch" class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm">
+            <option value="Thika">Thika</option>
+            <option value="Kangari">Kangari</option>
+            <option value="Makongeni">Makongeni</option>
+            <option value="Karatina">Karatina</option>
+          </select>
+        </div>
+        <button id="checkoutBtn" class="btn-whatsapp w-full justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          </svg>
+          Order via WhatsApp
+        </button>
+        <p class="text-xs text-stone-500 text-center mt-2">Or call us at +254 712 345 678</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============ DATA ============
+    const categories = [
+      { id: 'beans', name: 'Beans', icon: 'beans', items: ['Nyayo', 'Wairimu', 'Yellow', 'Butter'] },
+      { id: 'rice', name: 'Rice', icon: 'rice', items: ['Pishori', 'Basmati', 'Sindano'] },
+      { id: 'maize', name: 'Maize', icon: 'maize', items: ['Dry Maize', 'Popcorns'] },
+      { id: 'ndengu', name: 'Ndengu', icon: 'ndengu', items: ['Green Grams'] },
+      { id: 'groundnuts', name: 'Groundnuts', icon: 'nuts', items: ['Red', 'White'] },
+      { id: 'flour', name: 'Flour', icon: 'flour', items: ['Porridge Flour'] },
+      { id: 'traditional', name: 'Traditional', icon: 'beans', items: ['Njahi', 'Kunde', 'Mbaazi'] },
+      { id: 'bulk', name: 'Bulk Deals', icon: 'maize', items: ['Wholesale'] }
+    ];
+
+    const products = [
+      // Beans
+      { id: 1, name: 'Nyayo Beans', category: 'beans', price: 180, wholesalePrice: 14000, wholesaleUnit: '90kg bag', description: 'Clean, high-quality beans sorted for premium quality', branches: ['Thika', 'Kangari', 'Makongeni'], badge: 'bestseller', featured: true },
+      { id: 2, name: 'Wairimu Beans', category: 'beans', price: 175, wholesalePrice: 13500, wholesaleUnit: '90kg bag', description: 'Popular variety with excellent taste', branches: ['Thika', 'Karatina'], featured: true },
+      { id: 3, name: 'Yellow Beans', category: 'beans', price: 190, wholesalePrice: 15000, wholesaleUnit: '90kg bag', description: 'Sweet and creamy, perfect for traditional dishes', branches: ['Kangari', 'Makongeni'], badge: 'premium' },
+      { id: 4, name: 'Butter Beans', category: 'beans', price: 200, wholesalePrice: 16000, wholesaleUnit: '90kg bag', description: 'Large, creamy beans ideal for soups and stews', branches: ['Thika', 'Karatina'] },
+      { id: 5, name: 'Mbaazi (Pigeon Peas)', category: 'traditional', price: 220, wholesalePrice: 18000, wholesaleUnit: '90kg bag', description: 'Traditional favorite for githeri and stews', branches: ['Thika', 'Kangari', 'Makongeni'] },
+      { id: 6, name: 'Kamande (Lablab Beans)', category: 'traditional', price: 185, wholesalePrice: 14500, wholesaleUnit: '90kg bag', description: 'Nutritious and delicious local variety', branches: ['Kangari', 'Karatina'] },
+      
+      // Rice
+      { id: 7, name: 'Pishori Rice', category: 'rice', price: 250, wholesalePrice: 20000, wholesaleUnit: '50kg bag', description: 'Premium aromatic rice with excellent flavor', branches: ['Thika', 'Kangari', 'Makongeni', 'Karatina'], badge: 'bestseller', featured: true },
+      { id: 8, name: 'Basmati Rice', category: 'rice', price: 300, wholesalePrice: 24000, wholesaleUnit: '50kg bag', description: 'Long grain aromatic rice of superior quality', branches: ['Thika', 'Makongeni'], badge: 'premium' },
+      { id: 9, name: 'Sindano Rice', category: 'rice', price: 200, wholesalePrice: 16000, wholesaleUnit: '50kg bag', description: 'Affordable everyday rice variety', branches: ['Thika', 'Kangari', 'Karatina'] },
+      
+      // Maize
+      { id: 10, name: 'Dry Maize', category: 'maize', price: 80, wholesalePrice: 4500, wholesaleUnit: '90kg bag', description: 'Quality dry maize for flour and animal feed', branches: ['Thika', 'Kangari', 'Makongeni', 'Karatina'], badge: 'bulk', featured: true },
+      { id: 11, name: 'Popcorn Maize', category: 'maize', price: 150, wholesalePrice: 12000, wholesaleUnit: '90kg bag', description: 'Special variety for making delicious popcorn', branches: ['Thika', 'Makongeni'] },
+      
+      // Ndengu & Legumes
+      { id: 12, name: 'Ndengu (Green Grams)', category: 'ndengu', price: 160, wholesalePrice: 13000, wholesaleUnit: '90kg bag', description: 'Fresh green grams, rich in protein', branches: ['Thika', 'Kangari', 'Karatina'], badge: 'bestseller', featured: true },
+      { id: 13, name: 'Kunde White (Cowpeas)', category: 'traditional', price: 170, wholesalePrice: 13500, wholesaleUnit: '90kg bag', description: 'White cowpeas for traditional dishes', branches: ['Kangari', 'Makongeni'] },
+      { id: 14, name: 'Njahi (Black Beans)', category: 'traditional', price: 180, wholesalePrice: 14000, wholesaleUnit: '90kg bag', description: 'Traditional black beans, high in protein', branches: ['Thika', 'Karatina'] },
+      { id: 15, name: 'Gituru', category: 'traditional', price: 165, wholesalePrice: 13000, wholesaleUnit: '90kg bag', description: 'Local legume variety with excellent taste', branches: ['Kangari', 'Makongeni'] },
+      
+      // Groundnuts
+      { id: 16, name: 'Red Groundnuts', category: 'groundnuts', price: 200, wholesalePrice: 16000, wholesaleUnit: '50kg bag', description: 'Quality red groundnuts for roasting and cooking', branches: ['Thika', 'Kangari', 'Karatina'], featured: true },
+      { id: 17, name: 'White Groundnuts', category: 'groundnuts', price: 210, wholesalePrice: 17000, wholesaleUnit: '50kg bag', description: 'Premium white groundnuts, perfect for butter', branches: ['Thika', 'Makongeni'] },
+      
+      // Flour
+      { id: 18, name: 'Unga ya Uji (Porridge Flour)', category: 'flour', price: 120, wholesalePrice: 4500, wholesaleUnit: '25kg bag', description: 'Multi-grain porridge flour for nutritious breakfast', branches: ['Thika', 'Kangari', 'Makongeni', 'Karatina'] },
+      
+      // More beans
+      { id: 19, name: 'Mixed Beans Pack', category: 'beans', price: 185, wholesalePrice: 15000, wholesaleUnit: '90kg bag', description: 'Assorted beans mix for variety', branches: ['Thika', 'Karatina'], badge: 'new' },
+      { id: 20, name: 'Rose Coco Beans', category: 'beans', price: 195, wholesalePrice: 15500, wholesaleUnit: '90kg bag', description: 'Speckled beans with creamy texture', branches: ['Kangari', 'Makongeni'] },
+    ];
+
+    const branches = [
+      { name: 'Thika', address: 'Thika Town, Biashara Street', phone: '+254 712 345 678', hours: 'Mon-Sat: 7AM - 7PM' },
+      { name: 'Kangari', address: 'Kangari Market, Main Street', phone: '+254 712 345 679', hours: 'Mon-Sat: 8AM - 6PM' },
+      { name: 'Makongeni', address: 'Makongeni Shopping Centre', phone: '+254 712 345 680', hours: 'Mon-Sat: 8AM - 6PM' },
+      { name: 'Karatina', address: 'Karatina Town, Market Area', phone: '+254 712 345 681', hours: 'Mon-Sat: 7AM - 7PM' }
+    ];
+
+    const testimonials = [
+      { name: 'Mary Wanjiku', location: 'Thika', text: 'Best cereals in Thika. Very clean and affordable! I have been buying from Wablessings for 3 years now.' },
+      { name: 'John Kamau', location: 'Restaurant Owner', text: 'Reliable for bulk supply. They never disappoint with quality and their wholesale prices are the best in the region.' },
+      { name: 'Grace Njeri', location: 'Kangari', text: 'I love their Pishori rice! Always fresh and aromatic. The staff are friendly and helpful too.' }
+    ];
+
+    // ============ STATE ============
+    let cart = [];
+    let activeFilters = {
+      categories: [],
+      type: [],
+      branches: [],
+      maxPrice: 500,
+      search: ''
+    };
+
+    // ============ DOM ELEMENTS ============
+    const categoryGrid = document.getElementById('categoryGrid');
+    const featuredProductsGrid = document.getElementById('featuredProducts');
+    const productGrid = document.getElementById('productGrid');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const branchFilters = document.getElementById('branchFilters');
+    const productCount = document.getElementById('productCount');
+    const noResults = document.getElementById('noResults');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartBtn = document.getElementById('cartBtn');
+    const closeCart = document.getElementById('closeCart');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const searchInput = document.getElementById('searchInput');
+    const priceRange = document.getElementById('priceRange');
+    const priceValue = document.getElementById('priceValue');
+    const priceFill = document.getElementById('priceFill');
+    const sortSelect = document.getElementById('sortSelect');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+    const bulkOrderForm = document.getElementById('bulkOrderForm');
+    const bulkProduct = document.getElementById('bulkProduct');
+    const branchGrid = document.getElementById('branchGrid');
+    const testimonialsGrid = document.getElementById('testimonials');
+
+    // ============ HELPER FUNCTIONS ============
+    const formatPrice = (price) => `KES ${price.toLocaleString()}`;
+
+    const getPatternClass = (category) => {
+      const patterns = {
+        beans: 'pattern-beans',
+        rice: 'pattern-rice',
+        maize: 'pattern-maize',
+        ndengu: 'pattern-ndengu',
+        groundnuts: 'pattern-nuts',
+        flour: 'pattern-flour',
+        traditional: 'pattern-beans',
+        bulk: 'pattern-maize'
+      };
+      return patterns[category] || 'pattern-beans';
+    };
+
+    // ============ RENDER FUNCTIONS ============
+    function renderCategories() {
+      categoryGrid.innerHTML = categories.map((cat, i) => `
+        <div class="category-card animate-on-scroll stagger-${i + 1}" data-category="${cat.id}" tabindex="0" role="button" aria-label="View ${cat.name} category">
+          <div class="w-12 h-12 rounded-lg ${getPatternClass(cat.id)} flex items-center justify-center mb-3">
+            <svg class="w-6 h-6 text-white/80" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="6"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-1">${cat.name}</h3>
+          <p class="text-stone-500 text-sm mb-2">${cat.items.slice(0, 2).join(', ')}</p>
+          <span class="text-primary text-sm font-medium">View Products</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const catId = card.dataset.category;
+          toggleFilter('categories', catId);
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderFeaturedProducts() {
+      const featured = products.filter(p => p.featured);
+      featuredProductsGrid.innerHTML = featured.map((product, i) => `
+        <div class="product-card animate-on-scroll stagger-${i + 1}">
+          <div class="product-image ${getPatternClass(product.category)}">
+            ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge === 'bestseller' ? 'Bestseller' : product.badge === 'premium' ? 'Premium' : product.badge}</span>` : ''}
+            <svg class="w-16 h-16 text-white/40" fill="currentColor" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="12" rx="8" ry="10"/>
+            </svg>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-lg mb-1">${product.name}</h3>
+            <p class="text-stone-500 text-sm mb-3">${product.description}</p>
+            <div class="flex justify-between items-center mb-3">
+              <span class="font-bold text-lg">${formatPrice(product.price)}/kg</span>
+            </div>
+            <div class="text-xs text-stone-500 mb-3">
+              Available: ${product.branches.join(' | ')}
+            </div>
+            <div class="flex gap-2">
+              <button onclick="addToCart(${product.id})" class="btn-primary flex-1 text-sm py-2">Add to Cart</button>
+              <button onclick="orderViaWhatsApp(${product.id})" class="btn-whatsapp text-sm py-2 px-3" aria-label="Order via WhatsApp">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProductGrid() {
+      let filtered = [...products];
+      
+      // Apply filters
+      if (activeFilters.categories.length > 0) {
+        filtered = filtered.filter(p => activeFilters.categories.includes(p.category));
+      }
+      if (activeFilters.branches.length > 0) {
+        filtered = filtered.filter(p => p.branches.some(b => activeFilters.branches.includes(b)));
+      }
+      if (activeFilters.maxPrice < 500) {
+        filtered = filtered.filter(p => p.price <= activeFilters.maxPrice);
+      }
+      if (activeFilters.search) {
+        const search = activeFilters.search.toLowerCase();
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(search) || 
+          p.description.toLowerCase().includes(search) ||
+          p.category.toLowerCase().includes(search)
+        );
+      }
+      if (activeFilters.type.includes('wholesale') && !activeFilters.type.includes('retail')) {
+        filtered = filtered.filter(p => p.wholesalePrice);
+      }
+
+      // Apply sort
+      const sortValue = sortSelect.value;
+      if (sortValue === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortValue === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortValue === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      productCount.textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      productGrid.innerHTML = filtered.map((product, i) => `
+        <div class="product-card animate-on-scroll stagger-${(i % 4) + 1}">
+          <div class="product-image ${getPatternClass(product.category)}">
+            ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge === 'bestseller' ? 'Bestseller' : product.badge === 'premium' ? 'Premium' : product.badge === 'bulk' ? 'Bulk Deal' : product.badge}</span>` : ''}
+            <svg class="w-12 h-12 text-white/40" fill="currentColor" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="12" rx="8" ry="10"/>
+            </svg>
+          </div>
+          <div class="p-4">
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="font-semibold text-lg">${product.name}</h3>
+              <span class="text-xs px-2 py-1 bg-stone-100 rounded-full text-stone-600 capitalize">${product.category}</span>
+            </div>
+            <p class="text-stone-500 text-sm mb-3">${product.description}</p>
+            <div class="mb-3">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-lg">${formatPrice(product.price)}/kg</span>
+              </div>
+              ${product.wholesalePrice ? `<span class="text-xs text-stone-500">Wholesale: ${formatPrice(product.wholesalePrice)}/${product.wholesaleUnit}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-stone-500">Qty:</span>
+              <div class="flex items-center gap-1">
+                <button class="qty-btn" onclick="quickAddToCart(${product.id}, 1)">1kg</button>
+                <button class="qty-btn" onclick="quickAddToCart(${product.id}, 5)">5kg</button>
+                <button class="qty-btn" onclick="quickAddToCart(${product.id}, 10)">10kg</button>
+              </div>
+            </div>
+            <div class="text-xs text-stone-500 mb-3 flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              </svg>
+              ${product.branches.join(' | ')}
+            </div>
+            <div class="flex gap-2">
+              <button onclick="addToCart(${product.id})" class="btn-primary flex-1 text-sm py-2">Add to Cart</button>
+              <button onclick="orderViaWhatsApp(${product.id})" class="btn-whatsapp text-sm py-2 px-3" aria-label="Order via WhatsApp">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Trigger animations
+      setTimeout(() => {
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          el.classList.add('visible');
+        });
+      }, 100);
+    }
+
+    function renderFilters() {
+      // Category filters
+      categoryFilters.innerHTML = categories.map(cat => `
+        <label class="filter-option">
+          <span class="filter-checkbox ${activeFilters.categories.includes(cat.id) ? 'checked' : ''}" data-filter="categories" data-value="${cat.id}">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          ${cat.name}
+        </label>
+      `).join('');
+
+      // Branch filters
+      branchFilters.innerHTML = branches.map(branch => `
+        <label class="filter-option">
+          <span class="filter-checkbox ${activeFilters.branches.includes(branch.name) ? 'checked' : ''}" data-filter="branches" data-value="${branch.name}">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          ${branch.name}
+        </label>
+      `).join('');
+
+      // Add click handlers
+      document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('click', (e) => {
+          e.preventDefault();
+          const filter = checkbox.dataset.filter;
+          const value = checkbox.dataset.value;
+          toggleFilter(filter, value);
+        });
+      });
+
+      // Update active category cards
+      document.querySelectorAll('.category-card').forEach(card => {
+        if (activeFilters.categories.includes(card.dataset.category)) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    }
+
+    function renderBranches() {
+      branchGrid.innerHTML = branches.map((branch, i) => `
+        <div class="branch-card animate-on-scroll stagger-${i + 1}">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg">${branch.name}</h3>
+          </div>
+          <p class="text-stone-600 text-sm mb-2">${branch.address}</p>
+          <p class="text-stone-500 text-sm mb-1">${branch.hours}</p>
+          <a href="tel:${branch.phone}" class="text-primary text-sm font-medium hover:underline">${branch.phone}</a>
+        </div>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      testimonialsGrid.innerHTML = testimonials.map((t, i) => `
+        <div class="testimonial-card animate-on-scroll stagger-${i + 1}">
+          <p class="text-stone-600 mb-4 relative z-10">"${t.text}"</p>
+          <div>
+            <p class="font-semibold">${t.name}</p>
+            <p class="text-stone-500 text-sm">${t.location}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBulkProducts() {
+      bulkProduct.innerHTML = '<option value="">Choose a product...</option>' + 
+        products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    }
+
+    // ============ CART FUNCTIONS ============
+    function addToCart(productId, qty = 1) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        cart.push({ ...product, quantity: qty });
+      }
+      updateCart();
+      openCartDrawer();
+    }
+
+    function quickAddToCart(productId, qty) {
+      addToCart(productId, qty);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCart();
+    }
+
+    function updateCartQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.quantity = Math.max(1, item.quantity + delta);
+        updateCart();
+      }
+    }
+
+    function updateCart() {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      
+      cartCount.textContent = count;
+      cartTotal.textContent = formatPrice(total);
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="text-center py-12">
+            <svg class="w-16 h-16 text-stone-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <p class="text-stone-500">Your cart is empty</p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="flex gap-3 py-3 border-b border-stone-100">
+          <div class="w-16 h-16 rounded-lg ${getPatternClass(item.category)} flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8 text-white/40" fill="currentColor" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="12" rx="6" ry="8"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-medium text-sm truncate">${item.name}</h4>
+            <p class="text-stone-500 text-sm">${formatPrice(item.price)}/kg</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button onclick="updateCartQuantity(${item.id}, -1)" class="qty-btn w-7 h-7 text-xs">-</button>
+              <span class="text-sm font-medium w-8 text-center">${item.quantity}kg</span>
+              <button onclick="updateCartQuantity(${item.id}, 1)" class="qty-btn w-7 h-7 text-xs">+</button>
+              <button onclick="removeFromCart(${item.id})" class="ml-auto text-stone-400 hover:text-red-500 transition-colors" aria-label="Remove item">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartDrawer() {
+      cartOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      cartOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      
+      const branch = document.getElementById('cartBranch').value;
+      const items = cart.map(item => `${item.quantity}kg ${item.name}`).join('\n- ');
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      
+      const message = encodeURIComponent(`Hello, I want to order:\n- ${items}\n\nTotal: KES ${total.toLocaleString()}\nPickup at ${branch} branch`);
+      window.open(`https://wa.me/254712345678?text=${message}`, '_blank');
+    }
+
+    function orderViaWhatsApp(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      
+      const message = encodeURIComponent(`Hello, I want to order ${product.name} from Wablessings. Please confirm availability and price.`);
+      window.open(`https://wa.me/254712345678?text=${message}`, '_blank');
+    }
+
+    // ============ FILTER FUNCTIONS ============
+    function toggleFilter(filterType, value) {
+      const index = activeFilters[filterType].indexOf(value);
+      if (index > -1) {
+        activeFilters[filterType].splice(index, 1);
+      } else {
+        activeFilters[filterType].push(value);
+      }
+      renderFilters();
+      renderProductGrid();
+    }
+
+    function clearAllFilters() {
+      activeFilters = {
+        categories: [],
+        type: [],
+        branches: [],
+        maxPrice: 500,
+        search: ''
+      };
+      priceRange.value = 500;
+      priceValue.textContent = 'KES 500';
+      priceFill.style.width = '100%';
+      searchInput.value = '';
+      renderFilters();
+      renderProductGrid();
+    }
+
+    // ============ SCROLL ANIMATIONS ============
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // ============ EVENT LISTENERS ============
+    cartBtn.addEventListener('click', openCartDrawer);
+    closeCart.addEventListener('click', closeCartDrawer);
+    checkoutBtn.addEventListener('click', checkout);
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) closeCartDrawer();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      activeFilters.search = e.target.value;
+      renderProductGrid();
+    });
+
+    priceRange.addEventListener('input', (e) => {
+      const value = parseInt(e.target.value);
+      activeFilters.maxPrice = value;
+      priceValue.textContent = `KES ${value}`;
+      priceFill.style.width = `${((value - 50) / 450) * 100}%`;
+      renderProductGrid();
+    });
+
+    sortSelect.addEventListener('change', renderProductGrid);
+    clearFiltersBtn.addEventListener('click', clearAllFilters);
+
+    bulkOrderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const product = products.find(p => p.id === parseInt(bulkProduct.value));
+      const quantity = document.getElementById('bulkQuantity').value;
+      const branch = document.getElementById('bulkBranch').value;
+      
+      if (!product || !quantity || !branch) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      const message = encodeURIComponent(`Hello, I want ${quantity} of ${product.name} from ${branch} branch. Please send best price.`);
+      window.open(`https://wa.me/254712345678?text=${message}`, '_blank');
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cartOverlay.classList.contains('open')) {
+        closeCartDrawer();
+      }
+    });
+
+    // ============ INITIALIZATION ============
+    function init() {
+      renderCategories();
+      renderFeaturedProducts();
+      renderProductGrid();
+      renderFilters();
+      renderBranches();
+      renderTestimonials();
+      renderBulkProducts();
+      updateCart();
+      
+      // Initial animations
+      setTimeout(initScrollAnimations, 100);
+    }
+
+    // Start the app
+    init();
+  </script>
+</body>
+</html>
